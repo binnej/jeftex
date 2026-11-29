@@ -30,7 +30,7 @@ Human here: I use this plugin often and results are thusfar good.
 - **Whole document**: converts all plugin equations in the document.
 
 ### Symbol menu bar
-Six tabs, each with a grid of buttons showing a rendered preview:
+Seven tabs, each with a grid of buttons showing a rendered preview:
 
 | Tab | Contents |
 |---|---|
@@ -39,6 +39,7 @@ Six tabs, each with a grid of buttons showing a rendered preview:
 | Matrices | 2×2 and 3×3 matrices, determinant, column vector |
 | Greek | lowercase and uppercase Greek letters |
 | Symbols | relations, operators, arrows, logic symbols |
+| Sets | the number sets ℕ, ℤ, ℚ, ℝ, ℂ (`\mathbb{N}`, `\mathbb{Z}`, `\mathbb{Q}`, `\mathbb{R}`, `\mathbb{C}`) |
 | Functions | sin, cos, log, lim, det and other function names |
 
 Click a button to insert its LaTeX into the text box. If you have text selected, it is placed where `§` appears in the template.
@@ -96,7 +97,7 @@ Word caches add-ins. To see a new version:
    - **Mac**: the `Wef` folder under `~/Library/Containers/com.microsoft.Word/`
 4. Reopen Word.
 
-The current build appears at the bottom of the pane ("build 15"), so you can see which version is running.
+The current build appears at the bottom of the pane ("build 16"), so you can see which version is running.
 
 ## Requirements
 
@@ -115,6 +116,7 @@ The current build appears at the bottom of the pane ("build 15"), so you can see
 - Supported: letters, digits, operators, Greek letters, symbols, fractions, roots, sub- and superscripts, brackets with `\left`/`\right`, matrices (`pmatrix`, `bmatrix`, `vmatrix`, `matrix`), accents over a single symbol, `\text`, `\mathrm`, `\mathbf`, `\overline`, `\underline`, `\sum`, `\int`, `\prod`, `\lim`, and function names.
 - Not supported: `cases`, `aligned`, `\binom`, `\stackrel`, and most other environments. The plugin reports which construct it cannot convert.
 - Large operators (`\sum`, `\int`) are written as a symbol with limits, not as a MathType template with limits above and below.
+- `\mathbb{N}`, `\mathbb{Z}`, `\mathbb{Q}`, `\mathbb{R}`, `\mathbb{C}` (also `H` and `P`) become the Unicode characters ℕ ℤ ℚ ℝ ℂ in the Text style. Not yet verified in Word with MathType.
 - `\qquad` becomes a tab, and `\,` is dropped.
 
 ### Tested
