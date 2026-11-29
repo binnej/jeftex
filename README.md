@@ -1,6 +1,25 @@
 <p align="center"><img src="logo_big.png" alt="JeFTeX" height="90"></p>
 
-# JeFTeX: LaTeX, MathType and Word equations in one Word add-in
+# JeFTeX: LaTeX, MathType and Word equations in one Word add-in, sales pitch
+
+With this plugin, you can generate equations in word. Uhm, does word need an equation editor? What's wrong with the built-in one? It depends who you ask. What category are you?
+
+*LaTeX devotee:* LaTeX formulas are the only way you typeset formulas. Good news! With this plugin you can enter LaTeX formulas with the LaTeX syntax. Even better, the equations are rendered as if it were a LaTeX document. The resulting images are in svg format, so no ugly pixelation. Want to change the formula, just click on the image and you can change it. Forgot some obscure LaTeX syntax? Go through the buttons on the top. Chances there is a button for it. 
+
+*Mathtype devotee:* No no no no, LaTeX... this is the 21st century and the third milennium has started a few decades ago. Who on earth does not use a wysiwyg editor for formula's? What's next, editing documents in vi or emacs? The sixties called, they want their computer back. Well... You probably have some stubborn colleague (the what is this fuzz all about type, see below), that does not want to pay a license fee for the beautiful mathtype word plug-in. Greedy bastard! Well, point him to this plugin. Now he can generate and edit Mathtype equations. It is not as good as the real plugin, but for basic stuff this works great. 
+
+*What is all this fuzz about type:* My God people, just use the built in word-equation editor for Christ's sake! Sure it has some quirks, but it works. It even processes LaTeX syntax these days. Grow up and just work with the tool that is available for free. Good news mr Fuzz! With this plugin, you can convert LaTeX equations and mathtype equations back to word equations.
+
+*What are formulas type:* Oh look, weird letters.... Especially for you this tool has a feature to generate the formula's as PNG and SVG image format. It actually is the same setup as the one made for the Mathtype devotee, but it just says "make png" or make "svg".
+
+This tool is ideal for teams with different opinions one plugin and you can use favorite formula style in word. This tool has some conversion features. Want to convert all formulas from LaTeX to Mathtype? Press a button! Want to change it all to word equation? One button does it all. Have an annoyning colleague who insists on whatever mode? One click and he can convert it to the most soothing format of his choice. 
+
+Great, I hope you enjoy this plug in. This is a vibe coded project. Handle with care. I used it extensively on simple formula's in an extensive document. It has become pretty stable and usefull. Not sure if you want to use this on your PHD though. If you are adventurous though, be my guest. 
+
+Cheers!
+
+
+
 
 > **Warning: this is a vibe-coded project.**
 > Most of the code was written with an AI assistant and has not had a thorough human code review or a full test suite. It has only been tested in a limited way, and not everything has been verified in Word with MathType (see "Tested" below). Bugs are likely. Always work on a copy of your document, check converted equations visually, and do not rely on it for important documents without verifying the result.
