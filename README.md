@@ -14,15 +14,17 @@ Please take this sales pitch with a grain of salt.
 
 **What is all this fuzz about type:** My God people, just use the built in word-equation editor for Christ's sake! Sure it has some quirks, but it works. It even processes LaTeX syntax these days. Grow up and just work with the tool that is available for free. Good news mr Fuzz! With this plugin, you can convert LaTeX equations and mathtype equations back to word equations.
 
-**What are formulas type:** Oh look, weird letters.... Especially for you this tool has a feature to generate the formula's as PNG and SVG image format. It actually is the same setup as the one made for the Mathtype devotee, but it just says "make png" or make "svg".
+**What are formulas type:** Oh look, weird letters.... Especially for you this tool has a feature to generate the formula's as PNG and SVG image format. It actually is the same setup as the one made for the LaTeX devotee, but it just says "make png" or make "svg".
 
-This tool is ideal for teams with different opinions one plugin and you can use favorite formula style in word. This tool has some conversion features. Want to convert all formulas from LaTeX to Mathtype? Press a button! Want to change it all to word equation? One button does it all. Have an annoyning colleague who insists on whatever mode? One click and he can convert it to the most soothing format of his choice. 
+This tool is ideal for teams with different opinions one plugin and you can use favorite formula style in word. This tool has some conversion features. Want to convert all formulas from LaTeX to Mathtype? Press a button! Want to change it all to word equation? One button does it all. Have an annoyning colleague who insists on whatever mode? One click and he can convert it to the most soothing format of his choice. World peace is achieved with small steps, people!
 
-Great, I hope you enjoy this plug in. This is a vibe coded project. Handle with care. I used it extensively on simple formula's in an extensive document. It has become pretty stable and usefull. Not sure if you want to use this on your PHD though. If you are adventurous though, be my guest. 
+Great, I hope you enjoy this plug in. This is a vibe coded project. It is a loved hobby project of mine.  Handle with care though! I used it extensively on simple formula's in extensive documents. It has become pretty stable and usefull. Not sure if you want to use this on your PHD though. If you are adventurous though, be my guest. 
 
 Cheers!
 
+Binnej
 
+ ##Start of AI generated readme.md 
 
 
 > **Warning: this is a vibe-coded project.**
