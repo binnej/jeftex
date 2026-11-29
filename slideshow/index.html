@@ -38,12 +38,13 @@ html,body{margin:0;background:var(--bg)}
 </div>
 <script>
 // Timeline copied from the PowerPoint: arrow wipes in from the left (0.5s),
-// then the screenshot wipes in from the bottom (0.5s). Next click: old arrow +
+// then the screenshot wipes in from the top (0.5s). Next click: old arrow +
 // screenshot fade out together (0.5s), then the next pair wipes in.
-const HOLD=2000, WIPE=500, FADE=500;
+const SPEED=2;  // 1 = original PowerPoint speed; 2 = twice as slow
+const HOLD=1000*SPEED, WIPE=500*SPEED, FADE=500*SPEED;  // HOLD = pause after each step (ms)
 const T1=HOLD, T2=T1+2*WIPE+HOLD, T3=T2+FADE+2*WIPE+HOLD, T4=T3+FADE+2*WIPE+HOLD;
 const CYCLE=T4+FADE;
-// el: [id, kind(L=wipe from left, U=wipe from bottom), in-start, out-start]
+// el: [id, kind(L=wipe from left, U=wipe from top), in-start, out-start]
 const E=[['a1','L',T1,T2],['i1','U',T1+WIPE,T2],
          ['a2','L',T2+FADE,T3],['i2','U',T2+FADE+WIPE,T3],
          ['a3','L',T3+FADE,T4],['i3','U',T3+FADE+WIPE,T4]];
@@ -58,7 +59,7 @@ function draw(t){
     const el=$(id), pin=clamp((t-s)/WIPE), fo=clamp((t-o)/FADE);
     const op=t>=o?1-fo:(pin>0?1:0);
     el.style.opacity=op;
-    if(id[0]==='i') el.style.clipPath=kind==='U'?`inset(${(1-pin)*100}% 0 0 0)`:`inset(0 ${(1-pin)*100}% 0 0)`;
+    if(id[0]==='i') el.style.clipPath=kind==='U'?`inset(0 0 ${(1-pin)*100}% 0)`:`inset(0 ${(1-pin)*100}% 0 0)`;
     else {const r=$('r_'+id);r.setAttribute('width',pin*r.dataset.w)}
   }
   const step=t>=T4?0:t>=T3?3:t>=T2?2:t>=T1?1:0;
