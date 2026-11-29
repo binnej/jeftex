@@ -9,25 +9,34 @@ Human here: I use this plugin often and results are thusfar good.
 
 ## Features
 
-### Inserting LaTeX equations
-- **Insert**: inserts the LaTeX from the text box as a picture (SVG with a PNG fallback), places the cursor after it, and clears the text box. The equation is visible in Word but cannot be edited in MathType.
-- **Editing an equation**: click it once. Its LaTeX appears in the text box. This works for plugin equations, MathType equations (read from the MathType data) and Word's own equations. Edit the LaTeX and press **Insert** (or **Insert as MathType**) to replace the equation. To insert a new equation instead, first click in the text where it should go, so no equation is selected.
+The pane has two tabs, **Insert** and **Convert**.
+
+### Insert tab
+
+#### Insert as (LaTeX, MathType, Word equation or picture)
+The **Insert as** box (above the Font box) decides what the **Insert** button creates:
+
+| Mode | What you get |
+|---|---|
+| LaTeX equation (default) | a picture (SVG with a PNG fallback) with the LaTeX stored in it. Not editable in MathType. |
+| MathType equation | a real MathType object (`Equation.DSMT4`) with an **EMF** preview (a 600 dpi PNG if the EMF writer cannot translate the formula). Double-click it to open it in MathType. |
+| Word equation | one of Word's own equations (OMML), editable with Word's equation tools. When you replace a display equation (alone in its paragraph) the new one is a display equation too. |
+| Picture | a picture in the format you choose in the **Picture format** box that appears: **SVG** (with PNG fallback), **PNG** (600 dpi) or **EMF** (vector). The LaTeX is stored in the picture, so you can click it and edit it again. |
+
+- The choice is remembered **per document** (stored in the document itself, so save the document to keep it). A document that has no stored choice starts with the mode you used last in any document (kept in localStorage, like the font).
+- **Inserting** puts the equation at the cursor, places the cursor after it, and clears the text box.
+- **Editing an equation**: click it once. Its LaTeX appears in the text box. This works for plugin pictures, MathType equations (read from the MathType data) and Word's own equations. Edit the LaTeX and press **Insert** to replace the equation. To insert a new equation instead, first click in the text where it should go, so no equation is selected.
   - Word equations: select the equation, or put the cursor in a display equation that is alone in its paragraph. An inline equation inside running text has to be selected.
   - Replacing a display equation keeps it centered.
-- **Insert as MathType**: inserts the formula as a real MathType object (`Equation.DSMT4`) and clears the text box. The preview picture of the object is an **EMF** (vector, stays sharp when zoomed and in PDF). If the equation contains something the EMF writer cannot translate (for example dashed table lines), a 600 dpi PNG is used instead. Click it once to load its LaTeX into the text box; double-click it to open it in MathType.
-- A live preview of the formula appears below the text box. Selecting another plugin equation replaces the text box content with that equation's LaTeX.
+- A live preview of the formula appears below the text box. Selecting another equation replaces the text box content with that equation's LaTeX.
 
-### MathType → LaTeX
-- **Selection**: converts the MathType objects in the selection into plugin equations you can edit.
-- **Whole document**: converts all MathType objects in the document. Check the result on a copy first.
+### Convert tab
+Every conversion works on all three kinds of equation (LaTeX/picture, MathType, Word) in any direction. Equations that are already in the target format are skipped.
 
-### Word equation → LaTeX
-- **Whole document**: converts all of Word's own equations (inline and display) into plugin equations. Display equations stay centered. Check the result on a copy first.
-- Supported: fractions, roots, sub- and superscripts, sums and integrals with limits, brackets, matrices, cases, functions (`sin`, `lim`, ...), accents, bars, Greek letters, and common symbols. Unknown constructs are converted as far as possible. Check the result visually.
-
-### LaTeX → MathType
-- **Selection**: converts the plugin equations in the selection into MathType objects.
-- **Whole document**: converts all plugin equations in the document.
+- **Convert selected equation**: **To LaTeX equation**, **To MathType**, **To Word equation**, **To picture** (in the format chosen in the **Picture format** box at the top of the tab). Click the equation once, or select it. A cursor inside a display equation that is alone in its paragraph also works.
+- **Convert all equations**: the same four buttons for the whole document. Check the result on a copy first.
+- After each conversion a dialog shows how many equations were converted (and from what), how many were skipped, and which equations could not be converted and why.
+- **Change the font of all equations**: pick a font and press **Apply font to all equations**. All plugin pictures are redrawn in that font (keeping their format) and the preview pictures of MathType objects are replaced (the MathType data is not touched). Word equations are not changed. The font is loaded when the pane starts, so if the font differs from the current one the pane reloads first and then applies the change.
 
 ### Symbol menu bar
 Seven tabs, each with a grid of buttons showing a rendered preview:
@@ -45,7 +54,7 @@ Seven tabs, each with a grid of buttons showing a rendered preview:
 Click a button to insert its LaTeX into the text box. If you have text selected, it is placed where `§` appears in the template.
 
 ### Math font
-Below the preview there is a **Font** menu. It sets the font used for the preview, the palette buttons and every newly inserted equation (the picture, and the preview picture of MathType objects).
+Below the **Insert as** box there is a **Font** menu. It sets the font used for the preview, the palette buttons and every newly inserted equation (the picture, and the preview picture of MathType objects).
 
 | Font | Looks like |
 |---|---|
@@ -97,7 +106,7 @@ Word caches add-ins. To see a new version:
    - **Mac**: the `Wef` folder under `~/Library/Containers/com.microsoft.Word/`
 4. Reopen Word.
 
-The current build appears at the bottom of the pane ("build 16"), so you can see which version is running.
+The current build appears at the bottom of the pane ("build 17"), so you can see which version is running.
 
 ## Requirements
 
@@ -112,6 +121,10 @@ The current build appears at the bottom of the pane ("build 16"), so you can see
 - Not supported: the old Equation Editor 3.0 (`Equation.3`). It reports "Unsupported MTEF version".
 - Incomplete: some rare constructs are approximated. Check the result visually.
 
+### LaTeX → Word equation
+- Supported: fractions, binomials, roots, sub- and superscripts, sums/products/integrals with limits (the operand is the next symbol or group, as in Word's own linear format), `\lim` with limits below, brackets with `\left`/`\right`, matrices, `cases`, `aligned`/`align`, accents, bars, `\text`, `\mathrm`, `\mathbf`, the number sets (`\mathbb`), Greek letters and about a hundred common symbols.
+- Not supported: other environments and rare commands. The plugin reports which construct it cannot convert and leaves that equation unchanged.
+
 ### LaTeX → MathType
 - Supported: letters, digits, operators, Greek letters, symbols, fractions, roots, sub- and superscripts, brackets with `\left`/`\right`, matrices (`pmatrix`, `bmatrix`, `vmatrix`, `matrix`), accents over a single symbol, `\text`, `\mathrm`, `\mathbf`, `\overline`, `\underline`, `\sum`, `\int`, `\prod`, `\lim`, and function names.
 - Not supported: `cases`, `aligned`, `\binom`, `\stackrel`, and most other environments. The plugin reports which construct it cannot convert.
@@ -120,6 +133,7 @@ The current build appears at the bottom of the pane ("build 16"), so you can see
 - `\qquad` becomes a tab, and `\,` is dropped.
 
 ### Tested
+- Build 17 (insert modes, Convert tab, Word equation output): the conversion logic was tested outside Word with a simulated browser. Every kind of equation (picture, MathType, Word) was converted to every target and the result checked for well-formed XML, correct counts, and unchanged LaTeX. **Not tested in Word itself.**
 - MathType → LaTeX → MathType on a document with three formulas: the binary content of the MathType objects is byte-for-byte identical to what MathType itself wrote.
 - All 108 palette buttons render without errors.
 - **Not yet tested** in Word with MathType: whether Word displays and edits the new objects correctly.
@@ -143,6 +157,10 @@ The current build appears at the bottom of the pane ("build 16"), so you can see
 - The manifest uses `?v=` in the URL to bypass the cache.
 
 ## Known issues
+
+- **EMF as a picture format** (Insert as > Picture > EMF) uses the same EMF writer as the MathType preview. Whether Word displays a loose EMF produced this way correctly has not been verified in Word. If the writer cannot translate a formula, the plugin falls back to SVG and says so.
+- **Word equations written by the plugin** (Insert as > Word equation, Convert > To Word equation) have not yet been checked in Word itself. The XML is well-formed and round-trips through the plugin's own Word-equation reader, but Word may display some constructs slightly differently from MathJax.
+- The dialog after a conversion is shown inside the pane, not as a separate Word window.
 
 - Word on the web does not support all OLE objects. Test in Word for Windows or Mac first.
 - The PNG preview of an inserted MathType object may look different from MathType's own rendering.
