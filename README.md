@@ -6,7 +6,7 @@
 
 Please take this sales pitch with a grain of salt. 
 
-#### With this plugin, you can generate equations in word. Uhm, does word need yet another equation editor? What's wrong with the built-in one? Well it depends on who you ask. Which type are you?
+#### With this plugin, you can generate equations in word. "Uhm, does word need yet another equation editor?" "What's wrong with the built-in one?" Well it depends on who you ask. Which type are you?
 
 **LaTeX devotee:** LaTeX formulas are the only way you typeset formulas. Good news! With this plugin you can enter LaTeX formulas in the LaTeX syntax. Even better, the equations are rendered as if it were a LaTeX document. The resulting images are in svg format, so no ugly pixelation. Want to change the formula? Just click on the image and change it. Forgot some obscure LaTeX syntax? Go through the buttons on the top. Chances are there nice button waiting for you.
 
