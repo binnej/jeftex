@@ -36,8 +36,6 @@ Binnej
 
 JeFTeX is a task pane for Microsoft Word. You type (or click together) a formula in LaTeX, and it ends up in your document as the kind of equation *you* want: a crisp vector picture, a real MathType object, or one of Word's own equations. Later you can change your mind and convert one equation, or the whole document, to any of the others.
 
-![JeFTeX in Word](slideshow/screenshot.png)
-
 ## Why you might want this
 
 - **Interoperability with MathType users.** Your co-author, supervisor or publisher uses MathType? Insert your formulas as real MathType objects (`Equation.DSMT4`) that they can double-click and edit. Got a document full of MathType equations and want to work in LaTeX? Convert them to LaTeX equations in one click.
