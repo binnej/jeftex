@@ -1,6 +1,6 @@
 <p align="center"><img src="logo_big.png" alt="JeFTeX" height="90"></p>
 
-# JeFTeX Salespitch: LaTeX, MathType and Word equations in one Word add-in, sales pitch
+# JeFTeX Salespitch: LaTeX, MathType and Word equations in one Word add-in
 
 [![Slideshow preview](slideshow/slideshow.gif)](https://binnej.github.io/jeftex/slideshow/)
 
