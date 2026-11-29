@@ -60,15 +60,13 @@ h4{margin:10px 0 2px}
 <div id="pCon" hidden>
 <div class="fr"><label>Picture format: <select id="pfmt2"></select></label> <small>used by "To picture"</small></div>
 <h4>Convert selected equation</h4>
-<small>Click an equation once (or select it), then choose what it becomes. Works on LaTeX, MathType and Word equations.</small><br>
 <button class="cv" data-sc="sel" data-tg="latex">To LaTeX equation</button><button class="cv" data-sc="sel" data-tg="mathtype">To MathType</button><button class="cv" data-sc="sel" data-tg="word">To Word equation</button><button class="cv" data-sc="sel" data-tg="picture">To picture</button>
 <hr>
 <h4>Convert all equations</h4>
-<small>Every equation in the document. Check the result on a copy first.</small><br>
 <button class="cv" data-sc="all" data-tg="latex">To LaTeX equation</button><button class="cv" data-sc="all" data-tg="mathtype">To MathType</button><button class="cv" data-sc="all" data-tg="word">To Word equation</button><button class="cv" data-sc="all" data-tg="picture">To picture</button>
 <hr>
 <h4>Change the font of all equations</h4>
-<small>Redraws every LaTeX/picture equation and every MathType preview in the chosen font. Word equations are not changed.</small>
+<small>Redraws every equation in the font of your choice. Word equations are not changed as it does not support these fonts.</small>
 <div class="fr"><label>Font: <select id="cfnt"></select></label></div>
 <button id="refont">Apply font to all equations</button>
 </div>
