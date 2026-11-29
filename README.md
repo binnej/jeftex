@@ -1,24 +1,30 @@
 <p align="center"><img src="logo_big.png" alt="JeFTeX" height="90"></p>
 
-# JeFTeX Salespitch: LaTeX, MathType and Word equations in one Word add-in
+# LaTeX, MathType and Word equations in one Word add-in
 
 [![Slideshow preview](slideshow/slideshow.gif)](https://binnej.github.io/jeftex/slideshow/)
+
+## JeFTeX salespitch
 
 Please take this sales pitch with a grain of salt. 
 
 #### With this plugin, you can generate equations in word. "Uhm, does word need yet another equation editor?" "What's wrong with the built-in one?" Well it depends on who you ask. Which type are you?
 
-**LaTeX devotee:** LaTeX formulas are the only way you typeset formulas. Good news! With this plugin you can enter LaTeX formulas in the LaTeX syntax. Even better, the equations are rendered as if it were a LaTeX document. The resulting images are in svg format, so no ugly pixelation. Want to change the formula? Just click on the image and change it. Forgot some obscure LaTeX syntax? Go through the buttons on the top. Chances are there nice button waiting for you.
+**LaTeX devotee:** LaTeX formulas are the only way you typeset formulas. Good news! With this plugin you can enter LaTeX formulas in the LaTeX syntax. Even better, the equations are rendered as if it were a LaTeX document. The resulting images are in svg format, so no ugly pixelation. Want to change the formula? Just click on the image and change it. Forgot some obscure LaTeX syntax? Go through the buttons on the top. Chances are there is a nice button waiting for you.
 
-**Mathtype devotee:** No no no no, LaTeX... this is the 21st century and the third milennium has started a few decades ago. Who on earth does not use a *wysiwyg* editor for formula's? What's next, editing documents in vi or emacs? The eighties called, they want their workflow back. Well... You probably have some stubborn colleague (the chill out type from below?), that does not want to pay a license fee for the beautiful mathtype word plug-in. Greedy bastard! Well, point him to this plugin. Now he can generate and edit Mathtype equations. It is not as good as the real plugin, but for basic stuff this works great. 
+**Mathtype devotee:** No no no no, LaTeX... this is the 21st century and the third milennium has started a few decades ago. Who on earth does not use a *wysiwyg* editor for formulas? What's next, editing documents in vi or emacs? The eighties called, they want their workflow back. Well... You probably have some stubborn colleague (the chill out type from below?), that does not want to pay a license fee for the beautiful mathtype word plugin. Greedy bastard! Well, point him to this plugin. Now he can generate and edit Mathtype equations. It is not as good as the real plugin, but for basic stuff this works great. It probably is all the chill out will use in his lifetime anyway.
 
 **Chill out type:** My God people, just use the built in word-equation editor for Christ's sake! Sure it has some quirks, but it works! Why make it difficult? Knob heads! It even processes LaTeX syntax these days. Indeed mr Chill, very annoying, but if you use this tool you can convert all those knob-head-equations back to the way everything is intended to be. Word equations everywhere. Simple, beautiful and functional. Ship the document to someone who does not use this big beautiful plugin and they can join in the editing fun.  
 
-**Formulas are pretty type:** Oh look, weird letters and shapes! It is pretty, isn't it? Especially for you this tool has a feature to generate the formula's as PNG and SVG image format. It actually is the same setup as the one made for the LaTeX devotee, but it just says "make png" or make "svg". This tool is vibe coded. The Ai was very confused when I requested this feature, but I just know someone will find this useful some day. It is a fallback in case something goes wrong. Print not looking as it should be? You may want to try this mode, but I doubt it will make any difference. 
+**Formulas are pretty type:** Oh look, weird letters and shapes! It is pretty, isn't it? Especially for you this tool has a feature to generate the formulas as PNG and SVG image format. It actually is the same setup as the one made for the LaTeX devotee, but it just says "make png" or make "svg". This tool is vibe coded. The Ai was very confused when I requested this feature, but I just know someone will find this useful some day. It is a fallback in case something goes wrong. Print not looking as it should be? Not sure it will make any difference, but you can try. 
 
-This tool is ideal for teams with different opinions. One plugin to rule them all. Use your favorite formula style in word! This, ladies and gentlemen, is the holy grail of formula-editing. Download it now! If you download it fast, you will get the conversion features for free! Want to convert all formulas from LaTeX to Mathtype? Press a button! Want to change it all to word equation? One button does it all. Have an annoyning colleague who insists on whatever mode? One click and he can convert it to the most soothing format of his choice. World peace is achieved with small steps, people! Want world peace? Download NOW!
+This tool is ideal for teams with different opinions. One plugin to rule them all! Use your favorite formula style in word! This, ladies and gentlemen, is the holy grail of formula-editing. Download it now! If you download it fast, you will get the conversion features for free! Want to convert all formulas from LaTeX to Mathtype? Press a button! Want to change it all to word equation? One button does it all. Have an annoyning colleague who insists on whatever mode? One click and he can convert it to the most soothing format of his choice. World peace is achieved with small steps, people! Want world peace? Download NOW!
 
 Great, I hope you enjoy this plugin. This is a vibe coded project. It is a cherrished hobby project of mine. Handle with care though! I used it extensively on simple formulas in extensive documents. It has become pretty stable and usefull. Not sure if you want to use this on your PHD though. If you are adventurous though, be my guest. 
+
+... based on this last paragraph, which type am I? 
+
+Wrong ;-)
 
 Cheers!
 
