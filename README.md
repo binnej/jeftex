@@ -2,7 +2,7 @@
 
 # JeFTeX Salespitch: LaTeX, MathType and Word equations in one Word add-in, sales pitch
 
-[![Slideshow preview](docs/slideshow/slideshow.gif)](https://USER.github.io/REPO/slideshow/)
+[![Slideshow preview](slideshow/slideshow.gif)](https://binnej.github.io/jeftex/slideshow/)
 
 With this plugin, you can generate equations in word. Uhm, does word need an equation editor? What's wrong with the built-in one? It depends who you ask. What category are you?
 
