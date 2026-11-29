@@ -4,6 +4,8 @@
 
 [![Slideshow preview](slideshow/slideshow.gif)](https://binnej.github.io/jeftex/slideshow/)
 
+Please take this sales pitch with a grain of salt. 
+
 With this plugin, you can generate equations in word. Uhm, does word need an equation editor? What's wrong with the built-in one? It depends who you ask. What category are you?
 
 **LaTeX devotee:** LaTeX formulas are the only way you typeset formulas. Good news! With this plugin you can enter LaTeX formulas with the LaTeX syntax. Even better, the equations are rendered as if it were a LaTeX document. The resulting images are in svg format, so no ugly pixelation. Want to change the formula, just click on the image and you can change it. Forgot some obscure LaTeX syntax? Go through the buttons on the top. Chances there is a button for it. 
