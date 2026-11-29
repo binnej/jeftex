@@ -9,43 +9,63 @@ html,body{margin:0;background:var(--bg)}
 .wrap{max-width:1200px;margin:0 auto;padding:8px}
 .slide{position:relative;aspect-ratio:16/9;background:#fff;overflow:hidden;border-radius:8px}
 .slide img{position:absolute;display:block}
+.item{opacity:0}
 .slide svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.item{opacity:0;transition:opacity .5s}
-.item.on{opacity:1}
-.fade{transition:opacity .5s,clip-path .5s linear}
-.arrow{stroke:#f00;stroke-width:3;fill:none;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:opacity .5s}
-.arrow.on{opacity:1;stroke-dashoffset:0}
+.arrow{stroke:#f00;stroke-width:3;fill:none;opacity:0}
 .dots{display:flex;justify-content:center;gap:14px;padding:14px 0}
 .dots button{width:14px;height:14px;border-radius:50%;border:0;padding:0;background:var(--dot);cursor:pointer;transition:transform .2s,background .2s}
 .dots button.on{background:var(--on);transform:scale(1.3)}
 .dots button:focus-visible{outline:2px solid var(--on);outline-offset:3px}
 </style></head><body>
 <div class="wrap">
-<div class="slide" id="slide">
+<div class="slide">
 <img src="assets/image1.png" alt="Insert tab" style="left:3.048%;top:10.228%;width:26.254%;height:81.678%">
-<img class="item" data-s="1" src="assets/image2.png" alt="" style="left:34.373%;top:26.318%;width:23.753%;height:20.697%">
-<img class="item" data-s="2" src="assets/image3.png" alt="" style="left:32.523%;top:54.364%;width:26.254%;height:41.672%">
-<img class="item" data-s="3" src="assets/image4.png" alt="Convert tab" style="left:32.992%;top:0.819%;width:25.785%;height:99.181%">
-<svg viewBox="0 0 1200 675" preserveAspectRatio="none"><defs><marker id="h" markerWidth="4" markerHeight="4" refX="2.5" refY="2" orient="auto"><path d="M0 0L4 2L0 4z" fill="#f00"/></marker></defs>
-<line id="a1" class="arrow" x1="253.8" y1="491.4" x2="421.2" y2="202.5" marker-end="url(#h)" pathLength="1"/>
-<line id="a2" class="arrow" x1="267.9" y1="526.3" x2="441.9" y2="393.3" marker-end="url(#h)" pathLength="1"/>
-<line id="a3" class="arrow" x1="194.1" y1="167.6" x2="483.3" y2="108.4" marker-end="url(#h)" pathLength="1"/>
+<img class="item" id="i1" src="assets/image2.png" alt="" style="left:34.373%;top:26.318%;width:23.753%;height:20.697%">
+<img class="item" id="i2" src="assets/image3.png" alt="" style="left:32.523%;top:54.364%;width:26.254%;height:41.672%">
+<img class="item" id="i3" src="assets/image4.png" alt="Convert tab" style="left:32.992%;top:0.819%;width:25.785%;height:99.181%">
+<svg viewBox="0 0 1200 675" preserveAspectRatio="none"><defs>
+<marker id="h" markerWidth="4" markerHeight="4" refX="2.5" refY="2" orient="auto"><path d="M0 0L4 2L0 4z" fill="#f00"/></marker>
+<clipPath id="c_a1"><rect id="r_a1" x="241.8" y="190.5" width="0" height="312.9" data-w="191.4"/></clipPath>
+<clipPath id="c_a2"><rect id="r_a2" x="255.9" y="381.3" width="0" height="157.0" data-w="198.0"/></clipPath>
+<clipPath id="c_a3"><rect id="r_a3" x="182.1" y="96.4" width="0" height="83.2" data-w="313.2"/></clipPath>
+</defs>
+<line id="a1" clip-path="url(#c_a1)" class="arrow" x1="253.8" y1="491.4" x2="421.2" y2="202.5" marker-end="url(#h)"/>
+<line id="a2" clip-path="url(#c_a2)" class="arrow" x1="267.9" y1="526.3" x2="441.9" y2="393.3" marker-end="url(#h)"/>
+<line id="a3" clip-path="url(#c_a3)" class="arrow" x1="194.1" y1="167.6" x2="483.3" y2="108.4" marker-end="url(#h)"/>
 </svg>
 </div>
-<div class="dots" id="dots" role="tablist" aria-label="Slide steps"></div>
+<div class="dots" id="dots" role="group" aria-label="Slide steps"></div>
 </div>
 <script>
-// phase -> ids visible
-const phases=[[],['a1','i1'],['a2','i2'],['a3','i3']];
-const els={a1:'#a1',a2:'#a2',a3:'#a3',i1:'[data-s="1"]',i2:'[data-s="2"]',i3:'[data-s="3"]'};
-const DELAY=2500;
-let cur=0,timer=null;
-const dots=document.getElementById('dots');
-phases.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Step '+(i+1));b.onclick=()=>{stop();show(i)};dots.appendChild(b)});
-function show(n){cur=n;
- for(const k in els){document.querySelector(els[k]).classList.toggle('on',phases[n].includes(k))}
- [...dots.children].forEach((b,i)=>b.classList.toggle('on',i===n));}
-function stop(){clearInterval(timer);timer=null}
-show(0);
-timer=setInterval(()=>show((cur+1)%phases.length),DELAY);
+// Timeline copied from the PowerPoint: arrow wipes in from the left (0.5s),
+// then the screenshot wipes in from the bottom (0.5s). Next click: old arrow +
+// screenshot fade out together (0.5s), then the next pair wipes in.
+const HOLD=2000, WIPE=500, FADE=500;
+const T1=HOLD, T2=T1+2*WIPE+HOLD, T3=T2+FADE+2*WIPE+HOLD, T4=T3+FADE+2*WIPE+HOLD;
+const CYCLE=T4+FADE;
+// el: [id, kind(L=wipe from left, U=wipe from bottom), in-start, out-start]
+const E=[['a1','L',T1,T2],['i1','U',T1+WIPE,T2],
+         ['a2','L',T2+FADE,T3],['i2','U',T2+FADE+WIPE,T3],
+         ['a3','L',T3+FADE,T4],['i3','U',T3+FADE+WIPE,T4]];
+const clamp=x=>Math.max(0,Math.min(1,x));
+const $=id=>document.getElementById(id);
+const dots=$('dots');
+for(let i=0;i<4;i++){const b=document.createElement('button');b.setAttribute('aria-label','Step '+(i+1));
+  b.onclick=()=>{auto=false;draw(END[i])};dots.appendChild(b)}
+const END=[0,T1+2*WIPE,T2+FADE+2*WIPE,T3+FADE+2*WIPE]; // time at which each step is complete
+function draw(t){
+  for(const [id,kind,s,o] of E){
+    const el=$(id), pin=clamp((t-s)/WIPE), fo=clamp((t-o)/FADE);
+    const op=t>=o?1-fo:(pin>0?1:0);
+    el.style.opacity=op;
+    if(id[0]==='i') el.style.clipPath=kind==='U'?`inset(${(1-pin)*100}% 0 0 0)`:`inset(0 ${(1-pin)*100}% 0 0)`;
+    else {const r=$('r_'+id);r.setAttribute('width',pin*r.dataset.w)}
+  }
+  const step=t>=T4?0:t>=T3?3:t>=T2?2:t>=T1?1:0;
+  [...dots.children].forEach((b,i)=>b.classList.toggle('on',i===step));
+}
+let auto=true,t0=performance.now();
+function tick(now){if(auto){draw((now-t0)%CYCLE);requestAnimationFrame(tick)}}
+window.draw=draw;window.CYCLE=CYCLE;window.TIMES={T1,T2,T3,T4,HOLD,WIPE,FADE};
+if(!location.search.includes('static'))requestAnimationFrame(tick);else auto=false;
 </script></body></html>
