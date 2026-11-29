@@ -36,7 +36,7 @@ Binnej
 
 JeFTeX is a task pane for Microsoft Word. You type (or click together) a formula in LaTeX, and it ends up in your document as the kind of equation *you* want: a crisp vector picture, a real MathType object, or one of Word's own equations. Later you can change your mind and convert one equation, or the whole document, to any of the others.
 
-![JeFTeX in Word](docs/screenshot.png)
+![JeFTeX in Word](slideshow/screenshot.png)
 
 ## Why you might want this
 
