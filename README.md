@@ -18,7 +18,7 @@ Please take this sales pitch with a grain of salt.
 
 This tool is ideal for teams with different opinions. One plugin to rule them all. Use your favorite formula style in word! This, ladies and gentlemen, is the holy grail of formula-editing. Download it now! If you download it fast, you will get the conversion features for free! Want to convert all formulas from LaTeX to Mathtype? Press a button! Want to change it all to word equation? One button does it all. Have an annoyning colleague who insists on whatever mode? One click and he can convert it to the most soothing format of his choice. World peace is achieved with small steps, people! Want world peace? Download NOW!
 
-Great, I hope you enjoy this plug in. This is a vibe coded project. It is a cherrished hobby project of mine. Handle with care though! I used it extensively on simple formula's in extensive documents. It has become pretty stable and usefull. Not sure if you want to use this on your PHD though. If you are adventurous though, be my guest. 
+Great, I hope you enjoy this plugin. This is a vibe coded project. It is a cherrished hobby project of mine. Handle with care though! I used it extensively on simple formulas in extensive documents. It has become pretty stable and usefull. Not sure if you want to use this on your PHD though. If you are adventurous though, be my guest. 
 
 Cheers!
 
